@@ -37,6 +37,19 @@ Pour encore plus de sécurité, tu peux sauvegarder manuellement les volumes Doc
 docker run --rm -v /path/to/local/ldap-data:/backup ubuntu tar czvf /backup/ldap-backup.tar.gz /var/lib/ldap
 Cette commande crée un fichier de sauvegarde compressé appelé ldap-backup.tar.gz que tu peux restaurer plus tard.
 
+4.Lancer un conteneur phpLDAPadmin
+Tirer l'image Docker de phpLDAPadmin :
+docker pull osixia/phpldapadmin:0.9.0
+
+Lancer phpLDAPadmin et le lier à OpenLDAP :
+docker run --name phpldapadmin -p 8080:80 \
+-e PHPLDAPADMIN_LDAP_HOSTS=ldap://openldap \
+--link openldap:openldap \
+-d osixia/phpldapadmin:0.9.0
+
+Accéder à phpLDAPadmin via le navigateur :
+http://<ip_de_ton_serveur>:8080
+
 Conclusion
 En utilisant des volumes persistants avec Docker, tu assures que tes données et configurations LDAP sont sauvegardées et restaurées même après un redémarrage ou une suppression du conteneur. Cela garantit que ton serveur LDAP fonctionne toujours dans le même état que tu l’as laissé sans réinstallation ou reconfiguration manuelle.
 
