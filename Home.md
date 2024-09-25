@@ -38,13 +38,14 @@ docker run --rm -v /path/to/local/ldap-data:/backup ubuntu tar czvf /backup/ldap
 Cette commande crée un fichier de sauvegarde compressé appelé ldap-backup.tar.gz que tu peux restaurer plus tard.
 
 4.Lancer un conteneur phpLDAPadmin
+
 Tirer l'image Docker de phpLDAPadmin :
 docker pull osixia/phpldapadmin:0.9.0
 
 Lancer phpLDAPadmin et le lier à OpenLDAP :
-docker run --name phpldapadmin -p 8080:80 \
--e PHPLDAPADMIN_LDAP_HOSTS=ldap://openldap \
---link openldap:openldap \
+docker run --name phpldapadmin -p 8080:80 /
+-e PHPLDAPADMIN_LDAP_HOSTS=ldap://openldap /
+--link openldap:openldap /
 -d osixia/phpldapadmin:0.9.0
 
 Accéder à phpLDAPadmin via le navigateur :
