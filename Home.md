@@ -51,6 +51,29 @@ docker run --name phpldapadmin -p 8080:80 /
 Accéder à phpLDAPadmin via le navigateur :
 http://<ip_de_ton_serveur>:8080
 
+tu peux tomber sur erreur 403
+Ouvre le fichier de configuration Apache :
+docker exec -it phpldapadmin vi /etc/apache2/sites-enabled/000-default.conf
+
+Modifie la configuration pour qu'elle pointe vers le bon répertoire de phpLDAPadmin. 
+La configuration devrait ressembler à ceci :
+<VirtualHost *:80>
+    DocumentRoot /var/www/phpldapadmin/htdocs
+    <Directory /var/www/phpldapadmin/htdocs>
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+DocumentRoot doit être défini sur /var/www/phpldapadmin/htdocs (c'est là que les fichiers de l'interface web sont situés).
+Require all granted permet l'accès à tout le monde, évitant ainsi l'erreur 403 Forbidden.
+
+Redémarre Apache pour appliquer les changements :
+docker exec -it phpldapadmin service apache2 restart
+
 Conclusion
 En utilisant des volumes persistants avec Docker, tu assures que tes données et configurations LDAP sont sauvegardées et restaurées même après un redémarrage ou une suppression du conteneur. Cela garantit que ton serveur LDAP fonctionne toujours dans le même état que tu l’as laissé sans réinstallation ou reconfiguration manuelle.
 
